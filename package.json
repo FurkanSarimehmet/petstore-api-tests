@@ -1,0 +1,16 @@
+{
+  "name": "petstore-api-tests",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "chakram": "^1.5.0",
+    "mocha": "^11.6.0"
+  }
+}
