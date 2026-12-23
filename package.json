@@ -1,14 +1,11 @@
 {
   "name": "petstore-api-tests",
-  "version": "1.0.0",
-  "main": "index.js",
+  "version": "1.1.0",
+  "description": "Swagger Petstore API için Mocha ve Chakram ile CRUD testleri, Locust ile yük testi",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "mocha test --timeout 10000"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
-  "description": "",
   "devDependencies": {
     "chakram": "^1.5.0",
     "mocha": "^11.6.0"

@@ -9,7 +9,7 @@ class PetstoreUser(HttpUser):
 
     @task
     def add_pet(self):
-        self.client.post("/v2/pet", json={locu
+        self.client.post("/v2/pet", json={
             "id": 99,
             "category": {"id": 1, "name": "cat"},
             "name": "loadtestpet",

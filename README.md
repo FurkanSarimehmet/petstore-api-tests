@@ -1,11 +1,36 @@
-# 🧪 Petstore API Test Otomasyon Projesi
+# Petstore API Test Otomasyonu
 
-Bu proje, [Swagger Petstore](https://petstore.swagger.io/) API'si üzerinde otomatik testler ve performans testleri gerçekleştirmek amacıyla geliştirilmiştir. Testler, temel CRUD işlemlerinin doğruluğunu ve API'nin performansını güvence altına almayı hedefler.
+[Swagger Petstore](https://petstore.swagger.io/) API'si için CRUD testleri ve yük testi.
 
-## 🔧 Kullanılan Teknolojiler
+## Ne test ediliyor
 
-- ✅ **Mocha** & **Chai** – API test otomasyonu için
-- ✅ **Locust** – Performans testi için
-- ✅ **Postman** – Manuel testler ve koleksiyon
-- ✅ **Node.js** – Test ortamı
-- ✅ **Python** – Locust testi için
+| İstek | Kontrol |
+| --- | --- |
+| `POST /pet` | Kayıt ekleniyor, dönen `id` ve `name` doğru |
+| `GET /pet/{id}` | Eklenen kayıt okunuyor |
+| `PUT /pet` | `name` ve `status` güncelleniyor |
+| `DELETE /pet/{id}` | Kayıt siliniyor, ikinci silme `404` dönüyor |
+
+Her test kendi kaydını `before` adımında oluşturur. Testler birbirine ve çalışma sırasına bağlı değildir.
+
+## Çalıştırma
+
+```bash
+npm install
+npm test
+```
+
+Başka bir sunucuya karşı çalıştırmak için: `BASE_URL=http://localhost:8080/v2 npm test`
+
+Yük testi:
+
+```bash
+pip install locust
+locust -f locustfile.py --host https://petstore.swagger.io
+```
+
+Elle test için `petstore_collection.json` dosyası Postman'e aktarılabilir.
+
+## Teknolojiler
+
+Node.js, Mocha, Chakram (Chai tabanlı), Locust (Python), Postman
