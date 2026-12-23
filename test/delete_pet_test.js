@@ -1,12 +1,24 @@
 const chakram = require('chakram');
 const expect = chakram.expect;
+const { baseUrl, newPetId, createPet } = require('./helpers');
 
 describe("DELETE /pet/{petId}", function () {
-    it("should delete the pet with ID 20", function () {
-        const response = chakram.delete("https://petstore.swagger.io/v2/pet/20");
-        return response.then(function(res) {
+    const petId = newPetId();
+
+    before(function () {
+        return createPet(petId);
+    });
+
+    it("should delete the pet", function () {
+        return chakram.delete(`${baseUrl}/pet/${petId}`).then(function (res) {
             expect(res).to.have.status(200);
-            expect(res.body).to.have.property("message", "20");
+            expect(res.body).to.have.property("message", String(petId));
+        });
+    });
+
+    it("should return 404 when the pet is deleted again", function () {
+        return chakram.delete(`${baseUrl}/pet/${petId}`).then(function (res) {
+            expect(res).to.have.status(404);
         });
     });
 });

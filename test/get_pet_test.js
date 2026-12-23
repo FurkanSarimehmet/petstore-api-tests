@@ -1,12 +1,18 @@
 const chakram = require('chakram');
 const expect = chakram.expect;
+const { baseUrl, newPetId, createPet } = require('./helpers');
 
 describe("GET /pet/{petId}", function () {
-    it("should return a pet with ID 10", function () {
-        const response = chakram.get("https://petstore.swagger.io/v2/pet/10");
-        return response.then(function(res) {
+    const petId = newPetId();
+
+    before(function () {
+        return createPet(petId);
+    });
+
+    it("should return the pet that was just created", function () {
+        return chakram.get(`${baseUrl}/pet/${petId}`).then(function (res) {
             expect(res).to.have.status(200);
-            expect(res.body).to.have.property("id", 10);
+            expect(res.body).to.have.property("id", petId);
         });
     });
 });
